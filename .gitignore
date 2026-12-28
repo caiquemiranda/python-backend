@@ -1,2 +1,7 @@
 \__pycache__
 /.vscode
+
+# Gerados pelas aplicacoes ao rodar
+*.db
+*.sqlite3
+app06/uploads/
