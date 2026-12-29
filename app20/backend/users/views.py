@@ -44,9 +44,10 @@ class UserViewSet(viewsets.ModelViewSet):
         """
         if self.action == 'create':
             return [permissions.AllowAny()]
-        elif self.action in ['update', 'partial_update', 'destroy']:
-            return [permissions.IsAuthenticated()]
-        return [permissions.IsAdminUser()]
+        elif self.action in ['list', 'retrieve', 'update', 'partial_update', 'destroy']:
+            # A própria pessoa usa "me" e "update_profile"
+            return [permissions.IsAdminUser()]
+        return super().get_permissions()
     
     @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated])
     def me(self, request):
@@ -108,4 +109,4 @@ class UserViewSet(viewsets.ModelViewSet):
                 status=status.HTTP_201_CREATED
             )
         
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST) 
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
