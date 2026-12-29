@@ -99,7 +99,11 @@ class Project(models.Model):
     def save(self, *args, **kwargs):
         """Sobrescreve o método save para criar o slug automaticamente."""
         if not self.slug:
-            self.slug = slugify(self.name)
+            base = slugify(self.name)[:240] or 'projeto'
+            self.slug, numero = base, 2
+            while Project.objects.filter(slug=self.slug).exists():
+                self.slug = f'{base}-{numero}'
+                numero += 1
         super().save(*args, **kwargs)
         
     @property
@@ -196,4 +200,4 @@ class Category(models.Model):
         
     def __str__(self):
         """Representação em string da categoria."""
-        return self.name 
+        return self.name
