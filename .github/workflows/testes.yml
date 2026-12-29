@@ -1,0 +1,55 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  projeto:
+    name: ${{ matrix.pasta }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { pasta: app01, entrada: simple_http_server.py, endereco: 8000/ }
+          - { pasta: app02, entrada: app.py, endereco: 8000/ }
+          - { pasta: app03, entrada: app.py, endereco: 8000/api/produtos }
+          - { pasta: app04, entrada: app.py, endereco: 8000/api/tarefas }
+          - { pasta: app05, entrada: app.py, endereco: 8000/ }
+          - { pasta: app06, entrada: app.py, endereco: 8000/ }
+          - { pasta: app07, entrada: run.py, endereco: 5000/api/v1/products/ }
+          - { pasta: app08, entrada: main.py, endereco: 8000/docs }
+          - { pasta: app09, entrada: main.py, endereco: 8000/docs }
+          - { pasta: app10, entrada: main.py, endereco: 8000/docs }
+          - { pasta: app11/backend, entrada: app.py, endereco: 5000/api/mensagem }
+          - { pasta: app12/backend, entrada: main.py, endereco: 8000/docs }
+          - { pasta: app13/backend, entrada: app.py, endereco: 5000/api/tarefas }
+          - { pasta: app14/backend, entrada: main.py, endereco: 8000/docs, testes: 'pip install pytest==7.4.4 httpx==0.24.1 && python -m pytest -q' }
+          - { pasta: app15/backend, entrada: main.py, endereco: 8000/api/kpis }
+          - { pasta: app16/backend, entrada: manage.py, endereco: 8000/api/hello/ }
+          - { pasta: app17/backend, entrada: manage.py, endereco: 8000/api/tasks/, testes: 'python manage.py test' }
+          - { pasta: app18/backend, entrada: manage.py, endereco: 8000/admin/login/, testes: 'python manage.py test' }
+          - { pasta: app19/backend, entrada: manage.py, endereco: 8000/api/files/, testes: 'python manage.py test' }
+          - { pasta: app20/backend, entrada: manage.py, endereco: 8000/admin/login/, testes: 'python manage.py test' }
+          - { pasta: weather_api_project, testes: python -m unittest }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Instalar as dependências
+        working-directory: ${{ matrix.pasta }}
+        run: if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+      - name: Iniciar e consultar
+        if: matrix.entrada
+        run: bash .github/iniciar.sh ${{ matrix.pasta }} ${{ matrix.entrada }} ${{ matrix.endereco }}
+      - name: Testar
+        if: matrix.testes
+        working-directory: ${{ matrix.pasta }}
+        run: ${{ matrix.testes }}

@@ -13,7 +13,7 @@ class TaskAdmin(admin.ModelAdmin):
     list_filter = ('status', 'priority', 'project', 'due_date')
     search_fields = ('title', 'description')
     readonly_fields = ('created_at', 'updated_at')
-    filter_horizontal = ('assigned_to', 'tags')
+    filter_horizontal = ('tags',)
     fieldsets = (
         ('Informações Básicas', {
             'fields': ('title', 'description', 'status', 'priority', 'order')
@@ -52,15 +52,15 @@ class TimeEntryAdmin(admin.ModelAdmin):
     """
     Configuração do admin para o modelo TimeEntry.
     """
-    list_display = ('task', 'user', 'date', 'hours', 'minutes')
+    list_display = ('task', 'user', 'date', 'hours')
     list_filter = ('task', 'user', 'date')
     search_fields = ('description', 'task__title', 'user__username')
     readonly_fields = ('created_at',)
     fieldsets = (
         ('Informações Básicas', {
-            'fields': ('task', 'user', 'date', 'hours', 'minutes')
+            'fields': ('task', 'user', 'date', 'hours')
         }),
         ('Detalhes', {
             'fields': ('description', 'created_at')
         }),
-    ) 
+    )

@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 import random
 from faker import Faker
 
-from ..schemas import (
+from schemas import (
     KPI, 
     TimeSeriesData, 
     TimeSeriesPoint, 
@@ -238,4 +238,4 @@ async def get_dashboard_data():
             x_categories=x_cats,
             y_categories=y_cats
         )
-    } 
+    }
