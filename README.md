@@ -1,229 +1,91 @@
-# Python Backend Learning Path
+# Backend em Python, do servidor HTTP ao Django
 
-Este repositório contém uma série de aplicações backend e fullstack em Python organizadas em uma progressão didática, desde conceitos básicos até implementações avançadas. Cada aplicação (de `app1` até `app20`) introduz novos conceitos e tecnologias, formando um caminho de aprendizado completo para desenvolvimento com Python.
+[![Testes](https://github.com/caiquemiranda/python-backend/actions/workflows/testes.yml/badge.svg)](https://github.com/caiquemiranda/python-backend/actions/workflows/testes.yml)
 
-## Estrutura do Repositório
+Vinte projetos independentes, em ordem de dificuldade: começam com Python puro, passam por Flask e FastAPI e terminam em APIs com Django REST Framework. Os projetos 11 a 19 também têm interface em React.
 
-O repositório está organizado em várias aplicações independentes, cada uma construindo sobre os conceitos das anteriores:
+## Por onde começar
 
-### Aplicações Básicas (1-7): Fundamentos com Python e Flask
+| Se você quer | Veja |
+|---|---|
+| Entender HTTP sem framework | [01](app01) e [02](app02) |
+| Criar a primeira API | [03](app03) com Flask ou [08](app08) com FastAPI |
+| Organizar uma API maior | [07](app07) com Blueprints ou [10](app10) em camadas |
+| Implementar login | [05](app05) com sessão, [10](app10) e [14](app14) com JWT, [18](app18) com Django |
+| Receber arquivos | [06](app06) com Flask ou [19](app19) com Django |
+| Ligar React a uma API | [11](app11) e [12](app12), depois [13](app13) |
+| Mostrar dados em gráficos | [15](app15) |
+| Controlar permissões por projeto e papel | [20](app20) |
 
-### App 1 - Servidor HTTP Básico com Python Puro
-- **Conceitos**: Fundamentos de HTTP, servidores web, sockets
-- **Tecnologias**: Python puro (módulo http.server)
-- **Funcionalidades**: Servidor web básico com rotas simples e resposta HTML
+## Projetos
 
-### App 2 - CRUD com Arquivos Locais
-- **Conceitos**: Operações CRUD, armazenamento de dados em arquivo
-- **Tecnologias**: Python puro, JSON
-- **Funcionalidades**: Gerenciador de tarefas com armazenamento em arquivos JSON
+| # | Projeto | Tecnologias |
+|---|---|---|
+| [01](app01) | Servidor HTTP com rotas e páginas HTML | Python puro |
+| [02](app02) | Gerenciador de tarefas salvo em JSON | Python puro |
+| [03](app03) | API de catálogo de produtos | Flask |
+| [04](app04) | Tarefas com página web e API | Flask, SQLite |
+| [05](app05) | Cadastro, login e área protegida | Flask, SQLite |
+| [06](app06) | Envio, download e exclusão de arquivos | Flask, SQLite |
+| [07](app07) | API versionada em módulos | Flask, Blueprints |
+| [08](app08) | API com validação e documentação automática | FastAPI, Pydantic |
+| [09](app09) | API de tarefas com banco de dados | FastAPI, SQLAlchemy |
+| [10](app10) | Usuários, papéis e itens com JWT | FastAPI, SQLAlchemy, JWT |
+| [11](app11) | Primeira conversa entre interface e API | Flask, React |
+| [12](app12) | Formulário com validação no servidor | FastAPI, React |
+| [13](app13) | Gerenciador de tarefas completo | Flask, SQLAlchemy, React |
+| [14](app14) | Notas privadas e públicas com login | FastAPI, JWT, React |
+| [15](app15) | Painel de gráficos com dados fictícios | FastAPI, pandas, React, Recharts |
+| [16](app16) | Primeira integração com Django | Django REST, React |
+| [17](app17) | Tarefas e categorias com filtros | Django REST, React |
+| [18](app18) | Cadastro, login e perfil | Django REST, JWT, React |
+| [19](app19) | Envio de imagens e documentos | Django REST, React |
+| [20](app20) | API de projetos, equipes, tarefas e horas | Django REST, JWT |
 
-### App 3 - Mini API com Flask Básico
-- **Conceitos**: APIs REST, framework web, rotas
-- **Tecnologias**: Flask
-- **Funcionalidades**: API REST simples para gerenciar um catálogo de produtos
+O repositório também tem a [API de clima](weather_api_project), que consulta o OpenWeatherMap.
 
-### App 4 - CRUD com Flask e SQLite
-- **Conceitos**: Banco de dados, modelos de dados, templates
-- **Tecnologias**: Flask, SQLite, Jinja2
-- **Funcionalidades**: Aplicação web completa de gerenciamento de tarefas com interface e API
+## Como rodar
 
-### App 5 - Autenticação Simples com Flask
-- **Conceitos**: Autenticação de usuários, sessões, segurança
-- **Tecnologias**: Flask, SQLite, hashing de senhas
-- **Funcionalidades**: Sistema de registro, login e área protegida com permissões básicas
+Use o Python 3.10, a versão dos testes automáticos. Os projetos com interface também precisam do Node.js.
 
-### App 6 - Sistema de Upload de Arquivos
-- **Conceitos**: Upload e gerenciamento de arquivos
-- **Tecnologias**: Flask, Flask-Upload
-- **Funcionalidades**: Upload, download, listagem e exclusão de arquivos
+**1. Crie o ambiente e instale as dependências** na pasta do projeto. Nos projetos 11 a 20, use a pasta `backend`. O 01 e o 02 não têm dependências.
 
-### App 7 - API Estruturada com Flask e Blueprints
-- **Conceitos**: Modularização, organização de código
-- **Tecnologias**: Flask, Blueprints
-- **Funcionalidades**: API organizada em módulos, versionamento de API
+```bash
+cd app03
+python -m venv venv
+source venv/bin/activate   # no Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-### Aplicações Intermediárias (8-10): FastAPI
+**2. Inicie a API:**
 
-### App 8 - Introdução ao FastAPI
-- **Conceitos**: FastAPI, documentação automática, Pydantic
-- **Tecnologias**: FastAPI, Pydantic
-- **Funcionalidades**: API REST com validação de dados e documentação automática
+| Projetos | Comando | Endereço |
+|---|---|---|
+| 01 | `python simple_http_server.py` | http://localhost:8000 |
+| 02 a 06 | `python app.py` | http://localhost:8000 |
+| 07 | `python run.py` | http://localhost:5000/api/v1/products/ |
+| 08 a 10, 12, 14 e 15 | `python main.py` | http://localhost:8000/docs |
+| 11 e 13 | `python app.py` | http://localhost:5000 |
+| 16 a 20 | `python manage.py migrate` e depois `python manage.py runserver` | http://localhost:8000 |
 
-### App 9 - CRUD com FastAPI e SQLite
-- **Conceitos**: ORM, validação de dados
-- **Tecnologias**: FastAPI, SQLAlchemy, Pydantic
-- **Funcionalidades**: CRUD completo com banco de dados, filtragem, paginação
+**3. Inicie a interface**, nos projetos 11 a 19, em outro terminal:
 
-### App 10 - API Avançada com FastAPI, SQLAlchemy e JWT
-- **Conceitos**: Autenticação, autorização, arquitetura modular
-- **Tecnologias**: FastAPI, SQLAlchemy, JWT, Pydantic
-- **Funcionalidades**: Autenticação JWT, controle de acesso, CRUD avançado, tratamento de erros
+```bash
+cd frontend
+npm install
+npm start
+```
 
-### Aplicações Fullstack (11-15): Integração Frontend/Backend
+## Testes
 
-### App 11 - Comunicação Básica entre Flask e React
-- **Conceitos**: Integração frontend/backend básica
-- **Tecnologias**: Flask, React, CORS
-- **Funcionalidades**: Comunicação simples entre frontend React e backend Flask
+A cada PR, o GitHub instala, inicia e consulta os 20 projetos. Os projetos 14 e 17 a 20 e a API de clima também têm testes de comportamento, como impedir que uma pessoa abra a nota de outra.
 
-### App 12 - Formulário React enviando dados para FastAPI
-- **Conceitos**: Formulários, validação de dados
-- **Tecnologias**: FastAPI, React, Pydantic
-- **Funcionalidades**: Formulário React enviando dados para backend FastAPI com validação
+## Limites conhecidos
 
-### App 13 - CRUD Completo com Flask e React
-- **Conceitos**: Operações CRUD fullstack
-- **Tecnologias**: Flask, React, SQLAlchemy
-- **Funcionalidades**: Sistema de gerenciamento de tarefas com interface React e backend Flask
-
-### App 14 - Aplicação de Notas com Autenticação
-- **Conceitos**: Autenticação JWT, rotas protegidas
-- **Tecnologias**: FastAPI, React, JWT
-- **Funcionalidades**: Sistema de notas com autenticação, criação e compartilhamento
-
-### App 15 - Dashboard de Visualização de Dados
-- **Conceitos**: Visualização de dados, gráficos interativos
-- **Tecnologias**: FastAPI, React, Recharts
-- **Funcionalidades**: Dashboard interativo com diversos tipos de gráficos e visualizações
-
-### Aplicações Avançadas (16-20): Django e Projetos Completos
-
-### App 16 - Integração Django e React
-- **Conceitos**: Django REST Framework introdução
-- **Tecnologias**: Django, Django REST Framework, React
-- **Funcionalidades**: Integração básica entre Django REST Framework e React
-
-### App 17 - Gerenciador de Tarefas com Django e React
-- **Conceitos**: CRUD completo com Django
-- **Tecnologias**: Django, Django REST Framework, React, Formik
-- **Funcionalidades**: Gerenciador de tarefas e categorias com interface moderna
-
-### App 18 - Aplicação React com Autenticação (Fullstack)
-- **Conceitos**: Autenticação JWT com Django
-- **Tecnologias**: Django REST Framework, React, JWT
-- **Funcionalidades**: Sistema de autenticação completo, rotas protegidas, perfil de usuário
-
-### App 19 - FileShare: Sistema de Upload de Arquivos (Fullstack)
-- **Conceitos**: Upload e gerenciamento de arquivos, interface de usuário
-- **Tecnologias**: Django REST Framework, React
-- **Funcionalidades**: Upload, visualização e compartilhamento de arquivos, tema claro/escuro
-
-### App 20 - TaskForge: Sistema de Gerenciamento de Projetos e Tarefas (Fullstack)
-- **Conceitos**: Sistema completo de gestão, estruturas de dados complexas
-- **Tecnologias**: Django REST Framework, React, Docker
-- **Funcionalidades**: Gerenciamento de projetos, tarefas, equipes, dashboards e relatórios
-
-## Progressão de Aprendizado
-
-Este repositório apresenta uma progressão de aprendizado cuidadosamente estruturada:
-
-1. **Fundamentos (Apps 1-2)**: Conceitos básicos de desenvolvimento web com Python puro
-2. **Flask e Persistência (Apps 3-7)**: Desenvolvimento com Flask, banco de dados e autenticação
-3. **FastAPI (Apps 8-10)**: Framework moderno com tipagem e melhor desempenho
-4. **Integração Frontend/Backend (Apps 11-15)**: Projetos fullstack com React e Flask/FastAPI
-5. **Django e Aplicações Avançadas (Apps 16-17)**: Introdução ao Django e Django REST Framework
-6. **Projetos Completos (Apps 18-20)**: Aplicações fullstack complexas com Django e React
-
-## Análise dos Projetos
-
-### Evolução Técnica
-Há uma clara progressão nas tecnologias e conceitos apresentados, partindo de aplicações web simples até sistemas completos e de alta complexidade. As aplicações iniciais focam em conceitos unitários enquanto os projetos finais integram múltiplas tecnologias e padrões.
-
-### Aprendizado Prático
-Cada aplicação foi desenhada para ensinar conceitos específicos através da prática. Os apps mais complexos são desenvolvidos como produtos reais que poderiam ser usados em ambiente de produção.
-
-### Tecnologias Cobertas
-O repositório abrange os principais frameworks Python para desenvolvimento web:
-- **Python puro**: Módulos http.server e socketserver para fundamentos
-- **Flask**: Microframework leve para aplicações simples
-- **FastAPI**: Framework moderno com desempenho e tipagem
-- **Django**: Framework completo para aplicações robustas (a partir do App 16)
-- **Django REST Framework**: Toolkit para APIs RESTful
-
-Além de tecnologias complementares como:
-- Bancos de dados (SQLite, PostgreSQL)
-- ORM (SQLAlchemy, Django ORM)
-- Autenticação (JWT, OAuth2)
-- Frontend (React)
-- Visualização de dados (Recharts)
-- Contêineres (Docker)
-
-### Destaque para os Projetos Fullstack
-
-Os três projetos finais representam aplicações fullstack completas:
-
-1. **App18 - Sistema de Autenticação**: Base fundamental para qualquer aplicação com usuários.
-2. **App19 - FileShare**: Sistema de compartilhamento de arquivos com interface moderna.
-3. **App20 - TaskForge**: Sistema completo de gerenciamento de projetos com funcionalidades avançadas.
-
-Estes projetos demonstram a integração entre frontend e backend, gerenciamento de estado, autenticação e práticas modernas de desenvolvimento.
-
-## Como Utilizar
-
-Cada aplicação está contida em seu próprio diretório e pode ser executada independentemente. Consulte o README.md em cada diretório para instruções específicas.
-
-### Requisitos gerais
-- Python 3.8+
-- pip (gerenciador de pacotes Python)
-- Ambiente virtual (recomendado)
-- Node.js 16+ (para projetos com frontend)
-
-### Instalação e execução (geral)
-1. Navegue até o diretório da aplicação desejada:
-   ```bash
-   cd app{número}
-   ```
-
-2. Crie e ative um ambiente virtual:
-   ```bash
-   # No Windows
-   python -m venv venv
-   venv\Scripts\activate
-
-   # No Linux/Mac
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
-
-3. Instale as dependências:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Execute a aplicação:
-   ```bash
-   # Para aplicações Python puro
-   python app.py
-   # ou
-   python simple_http_server.py
-   
-   # Para aplicações Flask
-   python app.py
-   
-   # Para aplicações FastAPI
-   python main.py
-   
-   # Para aplicações Django
-   python manage.py runserver
-   ```
-
-5. Para projetos fullstack, também precisa configurar o frontend:
-   ```bash
-   cd frontend
-   npm install
-   npm start
-   ```
-
-6. Para projetos com Docker:
-   ```bash
-   docker-compose up -d
-   ```
-
-## Contribuições
-
-Contribuições são bem-vindas! Sinta-se à vontade para abrir issues ou pull requests para melhorar este repositório de aprendizado.
+- São projetos de estudo. As configurações de desenvolvimento, como o modo de depuração, não servem para produção.
+- A interface do app 20 está incompleta: há componentes, mas falta a configuração para iniciá-la. A API funciona sozinha.
+- As interfaces em React não têm testes automáticos.
 
 ## Licença
 
-Este repositório está licenciado sob a licença MIT. Veja o arquivo LICENSE para mais detalhes.
+[MIT](LICENSE)
