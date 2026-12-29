@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'django_filters',
     'corsheaders',
     'tasks',  # App para gerenciamento de tarefas
 ]
@@ -124,4 +125,4 @@ REST_FRAMEWORK = {
 }
 
 # Configurações para o CORS
-CORS_ALLOW_ALL_ORIGINS = True  # Apenas para desenvolvimento 
+CORS_ALLOW_ALL_ORIGINS = True  # Apenas para desenvolvimento
