@@ -19,14 +19,14 @@ class ProjectAdmin(admin.ModelAdmin):
     Configuração do admin para o modelo Project.
     """
     list_display = ('name', 'status', 'owner', 'created_at', 'is_archived')
-    list_filter = ('status', 'is_archived', 'created_at', 'category')
+    list_filter = ('status', 'is_archived', 'created_at')
     search_fields = ('name', 'description', 'owner__username')
     readonly_fields = ('created_at', 'updated_at')
     prepopulated_fields = {'slug': ('name',)}
     inlines = [ProjectMembershipInline]
     fieldsets = (
         ('Informações Básicas', {
-            'fields': ('name', 'slug', 'description', 'status', 'priority', 'category')
+            'fields': ('name', 'slug', 'description', 'status', 'priority')
         }),
         ('Propriedade', {
             'fields': ('owner',)
@@ -46,10 +46,10 @@ class ProjectMembershipAdmin(admin.ModelAdmin):
     """
     Configuração do admin para o modelo ProjectMembership.
     """
-    list_display = ('project', 'user', 'role', 'created_at')
-    list_filter = ('project', 'role', 'created_at')
+    list_display = ('project', 'user', 'role', 'joined_at')
+    list_filter = ('project', 'role', 'joined_at')
     search_fields = ('project__name', 'user__username', 'user__email')
-    readonly_fields = ('created_at',)
+    readonly_fields = ('joined_at',)
     autocomplete_fields = ['user', 'project']
 
 
@@ -64,4 +64,4 @@ class CategoryAdmin(admin.ModelAdmin):
         ('Informações Básicas', {
             'fields': ('name', 'description', 'color')
         }),
-    ) 
+    )
