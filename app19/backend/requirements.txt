@@ -4,4 +4,7 @@ django-cors-headers==4.3.1
 Pillow==10.1.0
 python-dotenv==1.0.0
 drf-yasg==1.21.7
-django-filter==23.5 
+django-filter==23.5
+# No Windows, este pacote já traz a biblioteca libmagic
+python-magic==0.4.27; sys_platform != "win32"
+python-magic-bin==0.4.14; sys_platform == "win32"
