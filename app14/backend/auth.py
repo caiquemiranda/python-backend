@@ -1,3 +1,5 @@
+import os
+import secrets
 from datetime import datetime, timedelta
 from typing import Optional
 from jose import JWTError, jwt
@@ -10,7 +12,8 @@ from database import UserDB, get_db
 from models import TokenData, User
 
 # Configurações para JWT
-SECRET_KEY = "supersecretkey"  # Em produção, use um valor seguro
+# Sem a variável de ambiente, usa uma chave temporária: os tokens expiram ao reiniciar
+SECRET_KEY = os.environ.get("SECRET_KEY") or secrets.token_urlsafe(32)
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
@@ -88,4 +91,4 @@ async def get_current_user(token: str = Depends(oauth2_scheme), db: Session = De
 async def get_current_active_user(current_user: UserDB = Depends(get_current_user)):
     if not current_user.is_active:
         raise HTTPException(status_code=400, detail="Usuário inativo")
-    return current_user 
+    return current_user
