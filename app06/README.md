@@ -30,7 +30,7 @@ Este projeto implementa um sistema completo de upload e gerenciamento de arquivo
 ### Passos para executar
 1. Navegue até a pasta do projeto:
    ```
-   cd app6
+   cd app06
    ```
 
 2. Instale as dependências:

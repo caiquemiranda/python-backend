@@ -48,7 +48,7 @@ A API é documentada automaticamente e segue as melhores práticas de desenvolvi
 
 1. Clone o repositório (se aplicável) ou navegue até a pasta do projeto:
    ```
-   cd app9
+   cd app09
    ```
 
 2. Crie e ative um ambiente virtual (opcional mas recomendado):

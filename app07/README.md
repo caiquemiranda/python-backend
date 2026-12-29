@@ -46,7 +46,7 @@ Todos os dados são armazenados em memória através de um repositório simples,
 
 1. Clone o repositório (se aplicável) ou navegue até a pasta do projeto:
    ```
-   cd app7
+   cd app07
    ```
 
 2. Crie e ative um ambiente virtual (opcional mas recomendado):

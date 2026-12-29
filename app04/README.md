@@ -30,7 +30,7 @@ Este projeto implementa uma aplicação web completa de gerenciamento de tarefas
 ### Passos para executar
 1. Navegue até a pasta do projeto:
    ```
-   cd app4
+   cd app04
    ```
 
 2. Instale as dependências:
