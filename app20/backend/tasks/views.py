@@ -47,7 +47,7 @@ class TaskViewSet(viewsets.ModelViewSet):
         """
         Retorna o serializer apropriado com base na ação.
         """
-        if self.action == 'retrieve':
+        if self.action in ['retrieve', 'update', 'partial_update']:
             return TaskDetailSerializer
         elif self.action == 'create':
             return TaskCreateSerializer
@@ -59,7 +59,7 @@ class TaskViewSet(viewsets.ModelViewSet):
         """
         return [permissions.IsAuthenticated(), IsProjectMember()]
     
-    @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated()])
+    @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated])
     def my_tasks(self, request):
         """
         Retorna as tarefas atribuídas ao usuário autenticado.
@@ -79,7 +79,7 @@ class TaskViewSet(viewsets.ModelViewSet):
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
     
-    @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated()])
+    @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated])
     def by_project(self, request):
         """
         Retorna as tarefas de um projeto específico.
@@ -101,7 +101,7 @@ class TaskViewSet(viewsets.ModelViewSet):
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
     
-    @action(detail=True, methods=['post'], permission_classes=[permissions.IsAuthenticated()])
+    @action(detail=True, methods=['post'], permission_classes=[permissions.IsAuthenticated])
     def change_status(self, request, pk=None):
         """
         Altera o status de uma tarefa.
@@ -237,7 +237,7 @@ class TimeEntryViewSet(viewsets.ModelViewSet):
         """
         serializer.save(user=self.request.user)
     
-    @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated()])
+    @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated])
     def my_entries(self, request):
         """
         Retorna os registros de tempo do usuário autenticado.
@@ -255,4 +255,4 @@ class TimeEntryViewSet(viewsets.ModelViewSet):
             queryset = queryset.filter(date=date_param)
         
         serializer = self.get_serializer(queryset, many=True)
-        return Response(serializer.data) 
+        return Response(serializer.data)
