@@ -27,7 +27,7 @@ Este projeto implementa um gerenciador de tarefas completo com operações CRUD 
 ### Passos para executar
 1. Navegue até a pasta do projeto:
    ```
-   cd app2
+   cd app02
    ```
 
 2. Execute o script do servidor:

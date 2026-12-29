@@ -1,5 +1,7 @@
 # Sistema de Gerenciamento de Projetos e Tarefas
 
+> **Situação:** a API funciona e tem testes. A interface em React está incompleta (falta o `package.json`), então ela e o `docker-compose` ainda não iniciam.
+
 Um sistema completo de gerenciamento de projetos e tarefas desenvolvido com Django (backend) e React (frontend). Adequado para equipes de desenvolvimento, departamentos de TI ou qualquer equipe que precise organizar e rastrear tarefas e projetos de forma eficiente.
 
 ## Características Principais

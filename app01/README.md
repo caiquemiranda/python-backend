@@ -24,7 +24,7 @@ Este projeto implementa um servidor HTTP básico usando apenas a biblioteca padr
 ### Passos para executar
 1. Navegue até a pasta do projeto:
    ```
-   cd app1
+   cd app01
    ```
 
 2. Execute o script do servidor:

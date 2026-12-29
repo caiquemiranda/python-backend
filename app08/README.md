@@ -45,7 +45,7 @@ A API permite realizar operações CRUD (Create, Read, Update, Delete) em uma co
 
 1. Clone o repositório (se aplicável) ou navegue até a pasta do projeto:
    ```
-   cd app8
+   cd app08
    ```
 
 2. Crie e ative um ambiente virtual (opcional mas recomendado):

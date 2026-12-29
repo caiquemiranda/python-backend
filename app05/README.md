@@ -31,7 +31,7 @@ Este projeto implementa um sistema de autenticação de usuários utilizando Fla
 ### Passos para executar
 1. Navegue até a pasta do projeto:
    ```
-   cd app5
+   cd app05
    ```
 
 2. Instale as dependências:

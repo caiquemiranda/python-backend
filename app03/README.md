@@ -27,7 +27,7 @@ Este projeto implementa uma API REST simples utilizando o framework Flask. A API
 ### Passos para executar
 1. Navegue até a pasta do projeto:
    ```
-   cd app3
+   cd app03
    ```
 
 2. Instale as dependências:

@@ -18,8 +18,8 @@ Esta é uma API REST simples desenvolvida em Flask para consultar dados climáti
 1. **Clonar o repositório:**
 
 ```bash
-git clone https://github.com/caiquemiranda/weather_api_project.git
-cd weather-api-project
+git clone https://github.com/caiquemiranda/python-backend.git
+cd python-backend/weather_api_project
  ```
 
 2. **Instalar as dependências:**
