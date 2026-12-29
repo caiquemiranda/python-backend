@@ -15,9 +15,10 @@ class IsProjectMember(permissions.BasePermission):
         if request.user.is_staff:
             return True
         
-        # Verifica se o usuário é o proprietário ou membro do projeto
-        return (obj.owner == request.user or 
-                obj.members.filter(id=request.user.id).exists())
+        # Uma tarefa segue a permissão do projeto a que pertence
+        project = getattr(obj, 'project', obj)
+        return (project.owner == request.user or
+                project.members.filter(id=request.user.id).exists())
 
 
 class IsProjectAdmin(permissions.BasePermission):
@@ -40,4 +41,4 @@ class IsProjectAdmin(permissions.BasePermission):
         return obj.memberships.filter(
             user=request.user, 
             role__in=['admin', 'manager']
-        ).exists() 
+        ).exists()

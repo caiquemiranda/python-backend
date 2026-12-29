@@ -9,6 +9,14 @@ from projects.serializers import UserMiniSerializer
 
 User = get_user_model()
 
+
+def exigir_participacao(serializer, project):
+    """Recusa o uso de um projeto do qual a pessoa não participa."""
+    user = serializer.context['request'].user
+    if not (user.is_staff or project.owner == user or project.members.filter(pk=user.pk).exists()):
+        raise serializers.ValidationError('Você não participa deste projeto.')
+
+
 class TagSerializer(serializers.ModelSerializer):
     """
     Serializer para o modelo de tag.
@@ -79,6 +87,10 @@ class TaskDetailSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ['id', 'created_at', 'updated_at', 'completed_at']
     
+    def validate_project(self, project):
+        exigir_participacao(self, project)
+        return project
+    
     def update(self, instance, validated_data):
         """
         Atualiza a tarefa e gerencia o campo completed_at.
@@ -119,6 +131,10 @@ class TaskCreateSerializer(serializers.ModelSerializer):
             'order', 'estimated_hours'
         ]
     
+    def validate_project(self, project):
+        exigir_participacao(self, project)
+        return project
+    
     def create(self, validated_data):
         """
         Cria uma nova tarefa e define o usuário atual como criador.
@@ -147,13 +163,9 @@ class CommentSerializer(serializers.ModelSerializer):
         fields = ['id', 'task', 'author', 'content', 'created_at', 'updated_at']
         read_only_fields = ['id', 'author', 'created_at', 'updated_at']
     
-    def create(self, validated_data):
-        """
-        Cria um novo comentário e define o usuário atual como autor.
-        """
-        user = self.context['request'].user
-        comment = Comment.objects.create(author=user, **validated_data)
-        return comment
+    def validate_task(self, task):
+        exigir_participacao(self, task.project)
+        return task
 
 
 class TimeEntrySerializer(serializers.ModelSerializer):
@@ -168,10 +180,6 @@ class TimeEntrySerializer(serializers.ModelSerializer):
         fields = ['id', 'task', 'task_title', 'user', 'description', 'hours', 'date', 'created_at']
         read_only_fields = ['id', 'user', 'created_at']
     
-    def create(self, validated_data):
-        """
-        Cria um novo registro de tempo e define o usuário atual.
-        """
-        user = self.context['request'].user
-        time_entry = TimeEntry.objects.create(user=user, **validated_data)
-        return time_entry 
+    def validate_task(self, task):
+        exigir_participacao(self, task.project)
+        return task

@@ -4,7 +4,7 @@ Views para o aplicativo de projetos.
 from rest_framework import viewsets, permissions, status, filters
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from django.db.models import Count, Q
+from django.db.models import Q
 from django_filters.rest_framework import DjangoFilterBackend
 from .models import Project, ProjectMembership, Category
 from .serializers import (
@@ -28,7 +28,6 @@ class ProjectViewSet(viewsets.ModelViewSet):
     def get_queryset(self):
         """
         Filtra os projetos com base no usuário autenticado.
-        Adiciona contagens de tarefas para cálculo de progresso.
         """
         user = self.request.user
         
@@ -40,12 +39,6 @@ class ProjectViewSet(viewsets.ModelViewSet):
             queryset = Project.objects.filter(
                 Q(owner=user) | Q(members=user)
             ).distinct()
-        
-        # Adiciona contagens para cálculo de progresso
-        queryset = queryset.annotate(
-            task_count=Count('tasks'),
-            completed_task_count=Count('tasks', filter=Q(tasks__status='completed'))
-        )
         
         return queryset
     
@@ -67,13 +60,15 @@ class ProjectViewSet(viewsets.ModelViewSet):
         """
         if self.action == 'create':
             return [permissions.IsAuthenticated()]
-        elif self.action in ['update', 'partial_update', 'destroy']:
+        elif self.action == 'members' and self.request.method == 'GET':
+            return [permissions.IsAuthenticated(), IsProjectMember()]
+        elif self.action in ['update', 'partial_update', 'destroy', 'members']:
             return [permissions.IsAuthenticated(), IsProjectAdmin()]
         elif self.action in ['retrieve', 'list']:
             return [permissions.IsAuthenticated(), IsProjectMember()]
         return [permissions.IsAuthenticated()]
     
-    @action(detail=True, methods=['get', 'post', 'delete'], permission_classes=[permissions.IsAuthenticated(), IsProjectAdmin()])
+    @action(detail=True, methods=['get', 'post', 'delete'], permission_classes=[permissions.IsAuthenticated, IsProjectAdmin])
     def members(self, request, pk=None):
         """
         Gerencia membros do projeto.
@@ -113,7 +108,7 @@ class ProjectViewSet(viewsets.ModelViewSet):
                     status=status.HTTP_404_NOT_FOUND
                 )
     
-    @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated()])
+    @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated])
     def my_projects(self, request):
         """
         Retorna os projetos do usuário autenticado.
@@ -147,4 +142,4 @@ class CategoryViewSet(viewsets.ModelViewSet):
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['name', 'description']
     ordering_fields = ['name']
-    ordering = ['name'] 
+    ordering = ['name']
